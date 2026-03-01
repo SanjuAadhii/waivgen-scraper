@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.pyc
+__pycache__/
+.cache/
+*.egg-info/
+.venv/
+poetry.lock
+package-lock.json
