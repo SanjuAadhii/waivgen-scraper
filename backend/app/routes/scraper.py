@@ -1,31 +1,19 @@
 import hashlib
-import os
 import traceback
 from urllib.parse import urlparse
 
 import httpx
-from dotenv import load_dotenv
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
+from app.config import (
+    ROBOTS_API, CRAWL_API, FETCH_HTML_API, TRANSLATE_API, AI_RESPONSE_API,
+    ROBOTS_API_KEY, FETCH_HTML_API_KEY, AI_API_KEY, REQUEST_TIMEOUT,
+)
 from app.database import get_settings, is_restricted, save_scrape_result, get_scrape_result
 from app.prompts import SUMMARIZATION_PROMPT, APPLICABILITY_PROMPT, MATERIALITY_PROMPT
 
-load_dotenv()
-
 router = APIRouter()
-
-ROBOTS_API = "https://yw4sjjn8di.execute-api.us-west-2.amazonaws.com/dev/getRobotsTxtContent"
-CRAWL_API = "https://uj7g3udyerh3nduhtbj76wp7f40bcrie.lambda-url.us-west-2.on.aws/"
-FETCH_HTML_API = "https://qbrofp25nmeyjhc2dwg5a3r57e0vdadz.lambda-url.us-west-2.on.aws/"
-TRANSLATE_API = "https://yw4sjjn8di.execute-api.us-west-2.amazonaws.com/dev/translate"
-AI_RESPONSE_API = "https://yw4sjjn8di.execute-api.us-west-2.amazonaws.com/dev/aiResponse"
-
-ROBOTS_API_KEY = os.environ.get("ROBOTS_API_KEY", "")
-FETCH_HTML_API_KEY = os.environ.get("FETCH_HTML_API_KEY", "")
-AI_API_KEY = os.environ.get("AI_API_KEY", "")
-
-REQUEST_TIMEOUT = 120.0
 
 
 class ScrapeRequest(BaseModel):
